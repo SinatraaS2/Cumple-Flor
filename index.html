@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>¡Feliz Cumpleaños Flor!</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -16,12 +16,13 @@
             font-family: 'Quicksand', sans-serif;
             background-color: #000;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
             color: #fff;
-            padding: 16px 15px 86px 15px;
+            padding: 12px 14px calc(74px + env(safe-area-inset-bottom)) 14px;
             overflow: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -79,7 +80,7 @@
             pointer-events: none;
         }
 
-        /* --- Contenedor inferior (card fija + dots con flechas debajo) --- */
+        /* --- Contenedor inferior (card adaptable + dots con flechas debajo) --- */
         .story-stage {
             width: 100%;
             max-width: 370px;
@@ -91,17 +92,17 @@
             margin-top: auto;
         }
 
-        /* --- Tarjeta semitransparente compacta de tamaño fijo --- */
+        /* --- Tarjeta semitransparente compacta --- */
         .card {
             background: rgba(18, 12, 18, 0.28);
             backdrop-filter: blur(2.5px);
             -webkit-backdrop-filter: blur(2.5px);
             border: 1px solid rgba(255, 155, 189, 0.25);
             border-radius: 20px;
-            padding: 14px 16px 14px 16px;
+            padding: 12px 14px 12px 14px;
             width: 100%;
-            height: 360px;
-            max-height: calc(100vh - 155px);
+            height: clamp(275px, 43dvh, 350px);
+            max-height: calc(100dvh - 165px);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
             position: relative;
             text-align: center;
@@ -126,7 +127,7 @@
 
         h1 {
             color: #ff4081;
-            font-size: 23px;
+            font-size: 22px;
             margin-bottom: 0;
             font-weight: 700;
             text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 1);
@@ -155,8 +156,8 @@
         .quote-slide {
             display: none;
             width: 100%;
-            font-size: 15px;
-            line-height: 1.52;
+            font-size: 14.5px;
+            line-height: 1.48;
             color: #ffffff;
             font-weight: 600;
             text-shadow: 0 0 8px rgba(0, 0, 0, 0.98), 0 1px 4px rgba(0, 0, 0, 1);
@@ -168,13 +169,13 @@
         }
 
         .quote-slide.long-quote {
-            font-size: 13.2px;
-            line-height: 1.42;
+            font-size: 12.8px;
+            line-height: 1.38;
         }
 
         .quote-slide.final-quote {
-            font-size: 12.8px;
-            line-height: 1.4;
+            font-size: 12.4px;
+            line-height: 1.36;
         }
 
         @keyframes quoteReveal {
@@ -194,7 +195,7 @@
             flex-shrink: 0;
             width: 100%;
             padding-top: 2px;
-            padding-bottom: 22px;
+            padding-bottom: 20px;
             text-align: center;
         }
 
@@ -223,15 +224,17 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 8px;
+            padding-bottom: 4px;
+            flex-shrink: 0;
             z-index: 20;
         }
 
         .dot-arrow {
             background: none;
             border: none;
-            color: rgba(255, 185, 212, 0.72);
-            font-size: 18px;
+            color: rgba(255, 185, 212, 0.78);
+            font-size: 19px;
             line-height: 1;
             padding: 2px 6px;
             cursor: pointer;
@@ -285,7 +288,7 @@
             left: 0;
             width: 100%;
             background: linear-gradient(to right, rgba(216, 27, 96, 0.92), rgba(255, 64, 129, 0.92));
-            padding: 10px 15px;
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -296,7 +299,7 @@
         .music-content {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             max-width: 500px;
             width: 100%;
             justify-content: center;
@@ -310,7 +313,7 @@
         }
 
         audio {
-            height: 35px;
+            height: 34px;
             outline: none;
             border-radius: 20px;
             background-color: #fff;
