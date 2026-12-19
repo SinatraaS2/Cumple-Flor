@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Flor!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            color: #fff;
+            padding: 16px 15px 86px 15px;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- Carrusel de fotos locales --- */
+        .background-carousel-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background-color: #000;
+        }
+
+        .background-carousel-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.52) 100%);
+            z-index: 2;
+        }
+
+        .background-carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+            z-index: 1;
+        }
+
+        .background-carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .background-carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1);
+            transition: transform 6.5s ease-out;
+        }
+
+        .background-carousel-slide.active img {
+            transform: scale(1.06);
+        }
+
+        /* --- Fuegos artificiales --- */
+        #fireworks-container {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* --- Contenedor inferior (card fija + dots con flechas debajo) --- */
+        .story-stage {
+            width: 100%;
+            max-width: 370px;
+            z-index: 10;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* --- Tarjeta semitransparente compacta de tamaño fijo --- */
+        .card {
+            background: rgba(18, 12, 18, 0.28);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
+            border: 1px solid rgba(255, 155, 189, 0.25);
+            border-radius: 20px;
+            padding: 14px 16px 14px 16px;
+            width: 100%;
+            height: 360px;
+            max-height: calc(100vh - 155px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 6px;
+            animation: fadeIn 1.1s ease-in-out;
+        }
+
+        .tap-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 32%;
+            z-index: 12;
+        }
+
+        .tap-prev { left: 0; }
+        .tap-next { right: 0; }
+
+        h1 {
+            color: #ff4081;
+            font-size: 23px;
+            margin-bottom: 0;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 1);
+            position: relative;
+            z-index: 15;
+            flex-shrink: 0;
+        }
+
+        .quotes-carousel {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 0 2px;
+            z-index: 15;
+            scrollbar-width: none;
+        }
+
+        .quotes-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .quote-slide {
+            display: none;
+            width: 100%;
+            font-size: 15px;
+            line-height: 1.52;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.98), 0 1px 4px rgba(0, 0, 0, 1);
+        }
+
+        .quote-slide.active {
+            display: block;
+            animation: quoteReveal 0.55s ease forwards;
+        }
+
+        .quote-slide.long-quote {
+            font-size: 13.2px;
+            line-height: 1.42;
+        }
+
+        .quote-slide.final-quote {
+            font-size: 12.8px;
+            line-height: 1.4;
+        }
+
+        @keyframes quoteReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-footer {
+            position: relative;
+            z-index: 15;
+            flex-shrink: 0;
+            width: 100%;
+            padding-top: 2px;
+            padding-bottom: 22px;
+            text-align: center;
+        }
+
+        .flowers {
+            color: #ff80ab;
+            font-size: 13px;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 10px;
+            right: 16px;
+            font-weight: 700;
+            color: #ff9bbd;
+            font-size: 17px;
+            line-height: 1.1;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 1), 0 0 15px rgba(0, 0, 0, 1), 0 0 25px rgba(255, 51, 133, 0.55);
+            letter-spacing: 1px;
+            z-index: 15;
+        }
+
+        /* --- Puntos indicadores con flechas sutiles debajo de la card --- */
+        .story-dots-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            z-index: 20;
+        }
+
+        .dot-arrow {
+            background: none;
+            border: none;
+            color: rgba(255, 185, 212, 0.72);
+            font-size: 18px;
+            line-height: 1;
+            padding: 2px 6px;
+            cursor: pointer;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .dot-arrow:active {
+            transform: scale(0.9);
+            color: #ff9bbd;
+        }
+
+        .story-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            z-index: 20;
+        }
+
+        .story-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.36);
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .story-dot.done {
+            background: rgba(255, 155, 189, 0.65);
+        }
+
+        .story-dot.active {
+            background: #ff9bbd;
+            transform: scale(1.35);
+            box-shadow: 0 0 10px rgba(255, 155, 189, 0.9);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Barra de música inferior --- */
+        .music-player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, rgba(216, 27, 96, 0.92), rgba(255, 64, 129, 0.92));
+            padding: 10px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.35);
+            z-index: 1000;
+        }
+
+        .music-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 500px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .music-label {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        audio {
+            height: 35px;
+            outline: none;
+            border-radius: 20px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Carrusel de fotos locales -->
+    <div class="background-carousel-container">
+        <div class="background-carousel-slide active"><img src="fotos/foto1.jpeg" alt="Recuerdo 1"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto2.jpeg" alt="Recuerdo 2"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto3.jpeg" alt="Recuerdo 3"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto4.jpeg" alt="Recuerdo 4"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto5.jpeg" alt="Recuerdo 5"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto6.jpeg" alt="Recuerdo 6"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto1.jpeg" alt="Recuerdo 7"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto2.jpeg" alt="Recuerdo 8"></div>
+        <div class="background-carousel-slide"><img src="fotos/foto6.jpeg" alt="Recuerdo 9"></div>
+    </div>
+
+    <div id="fireworks-container"></div>
+
+    <div class="story-stage">
+        <div class="card" id="storyCard">
+            <div class="tap-zone tap-prev" id="tapPrev" aria-label="Anterior"></div>
+            <div class="tap-zone tap-next" id="tapNext" aria-label="Siguiente"></div>
+
+            <h1>¡Feliz Cumple Flor!</h1>
+
+            <div class="quotes-carousel">
+                <p class="quote-slide active">
+                    Qué año tan raro ha sido.
+                </p>
+                <p class="quote-slide">
+                    De alguna manera he sido más feliz y más triste que nunca.
+                </p>
+                <p class="quote-slide">
+                    Aprendí a soltar y a aferrarme al mismo tiempo.
+                </p>
+                <p class="quote-slide">
+                    Perdí versiones de mí que creí que serían para siempre. Y conocí otras nuevas que nunca esperé.
+                </p>
+                <p class="quote-slide">
+                    Hubo días que me rompieron y días que, en silencio, me volvieron a unir.
+                </p>
+                <p class="quote-slide">
+                    Amé. Sané. Volví a intentarlo.
+                </p>
+                <p class="quote-slide">
+                    Y de alguna manera, a pesar de todo, mi corazón todavía cree en los finales bonitos.
+                </p>
+                <p class="quote-slide long-quote">
+                    Quizás este año también te tocó ser dos personas a la vez: la que se caía a pedazos y la que seguía adelante con fe. No tuviste que elegir entre una u otra. Las dos te trajeron hasta aquí. Y si tu corazón todavía cree en los finales bonitos, es porque una parte de ti nunca dejó de pelear por el tuyo.
+                </p>
+                <p class="quote-slide final-quote">
+                    ¡Feliz cumpleaños, Flor! Seguís siendo esa persona humilde, sencilla y llena de luz que alegra a su familia, a sus sobrinos y a todos los que te rodean. Aunque a veces guardes tus batallas detrás de una sonrisa, hoy se celebra lo valiente que fuiste para sanar y seguir creyendo en lo lindo. Ojalá este nuevo año te devuelva multiplicado todo el cariño que das: abrazos sinceros, besos que cuidan y un amor que te elija bien todos los días. Te deseo lo mejor.
+                </p>
+            </div>
+
+            <div class="card-footer">
+                <div class="flowers">🌸🌸🌸</div>
+            </div>
+
+            <div class="signature">Ema...</div>
+        </div>
+
+        <!-- Puntos indicadores con flechas debajo de la card -->
+        <div class="story-dots-wrap">
+            <button type="button" class="dot-arrow" id="dotPrev" aria-label="Frase anterior">‹</button>
+            <div class="story-dots" id="storyDots" role="tablist" aria-label="Progreso de frases">
+                <button type="button" class="story-dot active" data-index="0" aria-label="Frase 1"></button>
+                <button type="button" class="story-dot" data-index="1" aria-label="Frase 2"></button>
+                <button type="button" class="story-dot" data-index="2" aria-label="Frase 3"></button>
+                <button type="button" class="story-dot" data-index="3" aria-label="Frase 4"></button>
+                <button type="button" class="story-dot" data-index="4" aria-label="Frase 5"></button>
+                <button type="button" class="story-dot" data-index="5" aria-label="Frase 6"></button>
+                <button type="button" class="story-dot" data-index="6" aria-label="Frase 7"></button>
+                <button type="button" class="story-dot" data-index="7" aria-label="Frase 8"></button>
+                <button type="button" class="story-dot" data-index="8" aria-label="Frase 9"></button>
+            </div>
+            <button type="button" class="dot-arrow" id="dotNext" aria-label="Siguiente frase">›</button>
+        </div>
+    </div>
+
+    <div class="music-player-bar">
+        <div class="music-content">
+            <span class="music-label">🎵Play:</span>
+            <audio id="cancion" controls preload="metadata">
+                <source src="Cumple Flor.mp3" type="audio/mpeg">
+                Tu navegador no soporta el elemento de audio.
+            </audio>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/fireworks-js/dist/index.umd.js"></script>
+    <script>
+        const container = document.getElementById('fireworks-container');
+        const fireworks = new Fireworks.default(container, {
+            hue: { min: 300, max: 350 },
+            acceleration: 1.05,
+            brightness: { min: 50, max: 100 },
+            particles: 60,
+            trace: 4,
+            explosion: 6
+        });
+        fireworks.start();
+
+        const slides = Array.from(document.querySelectorAll('.background-carousel-slide'));
+        const quotes = Array.from(document.querySelectorAll('.quote-slide'));
+        const dots = Array.from(document.querySelectorAll('.story-dot'));
+        const quotesCarousel = document.querySelector('.quotes-carousel');
+        const total = quotes.length;
+        const durationMs = 6500;
+
+        let currentIndex = 0;
+        let autoTimer = null;
+
+        function renderStory(index) {
+            currentIndex = ((index % total) + total) % total;
+
+            slides.forEach((el, i) => el.classList.toggle('active', i === currentIndex));
+            quotes.forEach((el, i) => el.classList.toggle('active', i === currentIndex));
+            quotesCarousel.scrollTop = 0;
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('done', i < currentIndex);
+                dot.classList.toggle('active', i === currentIndex);
+            });
+
+            clearTimeout(autoTimer);
+            autoTimer = setTimeout(() => {
+                renderStory(currentIndex + 1);
+            }, durationMs);
+        }
+
+        document.getElementById('tapNext').addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderStory(currentIndex + 1);
+        });
+
+        document.getElementById('tapPrev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderStory(currentIndex - 1);
+        });
+
+        document.getElementById('dotNext').addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderStory(currentIndex + 1);
+        });
+
+        document.getElementById('dotPrev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderStory(currentIndex - 1);
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = Number(dot.dataset.index);
+                if (!Number.isNaN(idx)) renderStory(idx);
+            });
+        });
+
+        renderStory(0);
+    </script>
+</body>
+</html>
